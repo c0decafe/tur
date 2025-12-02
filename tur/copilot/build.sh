@@ -16,6 +16,7 @@ termux_step_get_source() {
 		termux_error_exit "Unsupported arch: $TERMUX_ARCH"
 	fi
 
+	# SHA256 checksums for v0.0.365
 	local __sha256sums="
 60eed1a2e9b3bab94fdbd09f37f466acd7dfd18d9b7dc009611ba91e96dddf88 copilot-linux-arm64
 3ef422e6f39efa3d0b1af01f0f8dc24a37b28e68a04af38f18f1e9c49b51cd6a copilot-linux-amd64
@@ -23,7 +24,7 @@ termux_step_get_source() {
 	local __checksum
 	local __file
 	while read -r __checksum __file; do
-		if [ -z "$__checksum" ]; then continue; fi
+		if [ "$__checksum" == "" ]; then continue; fi
 		if [ "$__file" != "copilot-linux-${_arch}" ]; then continue; fi
 		break
 	done <<< "$__sha256sums"
